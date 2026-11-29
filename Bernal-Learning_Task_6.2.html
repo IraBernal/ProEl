@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernal - Learning Task 6.2 | Animated SVG Rocket</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e9f7ff,#f8efff);color:#263746}
+main{text-align:center}
+h1{color:#176b9b;margin:0 0 8px}
+p{color:#5a6874;margin:0 0 20px}
+.artboard{width:320px;max-width:100%;padding:10px;background:white;border-radius:22px;box-shadow:0 12px 35px #26374624}
+svg{display:block;width:300px;height:300px;max-width:100%;margin:auto}
+.rocket{transform-origin:150px 150px;animation:float 2.8s ease-in-out infinite}
+.flame{transform-origin:150px 218px;animation:flame .22s ease-in-out infinite alternate}
+.star{transform-box:fill-box;transform-origin:center;animation:twinkle 1.4s ease-in-out infinite alternate}
+.s2{animation-delay:.45s}.s3{animation-delay:.8s}
+.orbit{transform-origin:150px 150px;animation:spin 12s linear infinite}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes flame{from{transform:scaleY(.78);opacity:.8}to{transform:scaleY(1.16);opacity:1}}
+@keyframes twinkle{from{opacity:.35;transform:scale(.72)}to{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.caption{margin-top:14px;font-weight:bold;color:#176b9b}
+</style>
+</head>
+<body>
+<main>
+<h1>Learning Task 6.2</h1>
+<p>Animated SVG Object — Rocket</p>
+<div class="artboard">
+<svg viewBox="0 0 300 300" role="img" aria-label="A colorful rocket floating through space with twinkling stars">
+<defs>
+<linearGradient id="space" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#162b59"/><stop offset="1" stop-color="#493b82"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient>
+<linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff27a"/><stop offset=".55" stop-color="#ff9e42"/><stop offset="1" stop-color="#ff5b65"/></linearGradient>
+</defs>
+<circle cx="150" cy="150" r="145" fill="url(#space)"/>
+<circle cx="150" cy="150" r="137" fill="none" stroke="#8c9ee8" stroke-width="2" opacity=".45"/>
+<g class="orbit" fill="none" stroke="#9bb5ff" stroke-width="1.5" opacity=".5"><ellipse cx="150" cy="150" rx="112" ry="55" transform="rotate(-28 150 150)" stroke-dasharray="5 8"/></g>
+<g class="star" fill="#ffe77a"><path d="M52 57l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+<g class="star s2" fill="white"><path d="M232 55l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+<g class="star s3" fill="#ffb5dc"><path d="M235 207l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+<circle cx="76" cy="213" r="3" fill="white"/><circle cx="203" cy="105" r="3" fill="white"/><circle cx="91" cy="112" r="2.5" fill="#ffe77a"/>
+<g class="rocket">
+<g class="flame"><path d="M128 204q22 31 22 59 22-28 22-59z" fill="url(#fire)"/><path d="M140 207q10 21 10 39 10-18 10-39z" fill="#fff3a6"/></g>
+<path d="M119 172l-28 33q-3 6 5 6l36-13z" fill="#ff6f91" stroke="white" stroke-width="3"/>
+<path d="M181 172l28 33q3 6-5 6l-36-13z" fill="#ff6f91" stroke="white" stroke-width="3"/>
+<path d="M150 43c-31 29-38 74-33 141q33 23 66 0c5-67-2-112-33-141z" fill="url(#body)" stroke="white" stroke-width="4"/>
+<path d="M150 49q-17 23-24 63" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<circle cx="150" cy="126" r="23" fill="#36c5d8" stroke="#176b9b" stroke-width="6"/>
+<circle cx="143" cy="119" r="7" fill="#d8fbff"/><circle cx="157" cy="135" r="4" fill="#8be8f0"/>
+<path d="M121 166q29 11 58 0" fill="none" stroke="#7bc8e8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="132" cy="185" r="4" fill="#ff9b62"/><circle cx="168" cy="185" r="4" fill="#ff9b62"/>
+</g>
+<text x="150" y="282" text-anchor="middle" fill="#dce8ff" font-size="11" font-family="Arial" letter-spacing="2">READY FOR TAKEOFF</text>
+</svg>
+</div>
+<div class="caption">My Animated SVG Rocket</div>
+</main>
+</body>
+</html>

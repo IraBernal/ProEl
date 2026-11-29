@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Task 7.1 - Graphical Arts (HTML5 Canvas)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #f7f7fc; margin: 0; padding: 24px; color: #2d1b5e; }
+  h1 { text-align: center; margin-bottom: 4px; }
+  p.sub { text-align: center; margin-top: 0; color: #666; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, 230px); gap: 20px; justify-content: center; max-width: 1040px; margin: 24px auto; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 15px; text-align: center; }
+  .card canvas { display: block; margin: 0 auto 10px; }
+  .card h3 { margin: 0; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Learning Task 7.1</h1>
+<p class="sub">8 Graphical Arts using HTML5 Canvas (200 x 200 each)</p>
+
+<div class="grid">
+  <div class="card"><canvas id="c1" width="200" height="200"></canvas><h3>1. Drawing Tablet</h3></div>
+  <div class="card"><canvas id="c2" width="200" height="200"></canvas><h3>2. Artist Palette</h3></div>
+  <div class="card"><canvas id="c3" width="200" height="200"></canvas><h3>3. Digital Art Monitor</h3></div>
+  <div class="card"><canvas id="c4" width="200" height="200"></canvas><h3>4. Artist Easel</h3></div>
+  <div class="card"><canvas id="c5" width="200" height="200"></canvas><h3>5. Creative Lightbulb</h3></div>
+  <div class="card"><canvas id="c6" width="200" height="200"></canvas><h3>6. Vector Pen Tool</h3></div>
+  <div class="card"><canvas id="c7" width="200" height="200"></canvas><h3>7. Color Wheel</h3></div>
+  <div class="card"><canvas id="c8" width="200" height="200"></canvas><h3>8. Paintbrushes and Pencils</h3></div>
+</div>
+
+<script>
+// ---------- Palette & helpers ----------
+const DARK = '#2e1a66', BLUE = '#6ec3e6', PINK = '#ee6a7b', YELLOW = '#f6c85f',
+      PURPLE = '#8a6fd4', LIGHT = '#f4f1fc', WHITE = '#ffffff', MINT = '#eef9fb';
+
+function setup(id) {
+  const ctx = document.getElementById(id).getContext('2d');
+  ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = DARK;
+  return ctx;
+}
+function rr(ctx, x, y, w, h, r, fill, stroke = true) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) ctx.stroke();
+}
+function poly(ctx, pts, fill, stroke = true) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) ctx.stroke();
+}
+function circle(ctx, x, y, r, fill, stroke = true) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) ctx.stroke();
+}
+function line(ctx, x1, y1, x2, y2, color, w) {
+  ctx.save();
+  if (color) ctx.strokeStyle = color;
+  if (w) ctx.lineWidth = w;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+
+// ---------- 1. Drawing Tablet ----------
+(function () {
+  const c = setup('c1');
+  rr(c, 100, 168, 0, 0, 0, null, false);
+  rr(c, 78, 155, 44, 10, 5, DARK);                 // stand base
+  rr(c, 20, 50, 160, 108, 14, BLUE);               // outer frame
+  rr(c, 32, 62, 136, 84, 6, WHITE);                // screen
+  poly(c, [[48, 130], [70, 100], [88, 118], [78, 130]], PINK);          // small mountain
+  poly(c, [[82, 118], [112, 82], [150, 128]], PINK);                    // big mountain
+  [[42, 82], [42, 98], [42, 114]].forEach(p => circle(c, p[0] - 4, p[1] - 4, 2, DARK));
+  // stylus
+  c.save(); c.translate(128, 62); c.rotate(-Math.PI / 4 * 1.1);
+  rr(c, -8, -60, 16, 56, 4, YELLOW);
+  poly(c, [[-8, -4], [8, -4], [0, 12]], PINK);
+  c.restore();
+})();
+
+// ---------- 2. Artist Palette ----------
+(function () {
+  const c = setup('c2');
+  c.beginPath();
+  c.moveTo(60, 30);
+  c.bezierCurveTo(95, 15, 150, 25, 168, 65);
+  c.bezierCurveTo(180, 90, 170, 110, 148, 115);
+  c.bezierCurveTo(120, 120, 125, 145, 108, 158);
+  c.bezierCurveTo(80, 180, 40, 165, 28, 125);
+  c.bezierCurveTo(18, 85, 25, 45, 60, 30);
+  c.closePath();
+  c.fillStyle = LIGHT; c.fill(); c.stroke();
+  circle(c, 50, 70, 8, YELLOW);
+  circle(c, 82, 52, 8, PINK);
+  circle(c, 40, 108, 8, PINK);
+  circle(c, 78, 100, 8, BLUE);
+  circle(c, 128, 95, 8, YELLOW);
+  circle(c, 82, 142, 12, WHITE);
+  // brush diagonal
+  c.save(); c.translate(100, 100); c.rotate(-Math.PI / 4);
+  rr(c, -78, -6, 156, 12, 3, BLUE);
+  rr(c, 50, -9, 28, 18, 3, YELLOW);
+  poly(c, [[-78, -6], [-78, 6], [-92, 0]], PINK);
+  c.restore();
+})();
+
+// ---------- 3. Digital Art Monitor ----------
+(function () {
+  const c = setup('c3');
+  line(c, 100, 140, 100, 165, DARK, 5);
+  line(c, 70, 168, 130, 168, DARK, 6);
+  line(c, 80, 178, 120, 178, BLUE, 4);
+  rr(c, 22, 20, 156, 120, 12, WHITE);              // window
+  rr(c, 22, 20, 156, 20, 10, BLUE);                // title bar
+  circle(c, 34, 30, 3, PINK, false);
+  circle(c, 46, 30, 3, YELLOW, false);
+  circle(c, 58, 30, 3, '#9ad27a', false);
+  rr(c, 40, 52, 120, 76, 6, MINT);                 // inner screen
+  poly(c, [[62, 118], [78, 84], [124, 84], [140, 118]], BLUE);   // base shape
+  rr(c, 78, 66, 44, 40, 4, BLUE);                  // picture
+  c.save(); c.translate(100, 90); c.rotate(-Math.PI / 4);
+  rr(c, -20, -5, 40, 10, 2, YELLOW); c.restore();
+})();
+
+// ---------- 4. Artist Easel ----------
+(function () {
+  const c = setup('c4');
+  poly(c, [[88, 24], [100, 8], [112, 24]], DARK);                // top peg
+  rr(c, 38, 24, 124, 100, 3, WHITE);                             // canvas
+  poly(c, [[50, 108], [74, 66], [90, 92], [78, 108]], PINK);
+  poly(c, [[82, 100], [112, 54], [148, 108]], PURPLE);
+  line(c, 28, 130, 172, 130, DARK, 7);                           // shelf
+  line(c, 58, 134, 44, 182, DARK, 6);                            // left leg
+  line(c, 142, 134, 156, 182, DARK, 6);                          // right leg
+  line(c, 100, 134, 100, 178, DARK, 6);                          // center leg
+  rr(c, 82, 142, 36, 12, 3, BLUE);
+  line(c, 82, 182, 118, 182, DARK, 6);
+})();
+
+// ---------- 5. Creative Lightbulb ----------
+(function () {
+  const c = setup('c5');
+  // rays
+  const rays = [[100, 14, 100, 34], [38, 40, 52, 54], [162, 40, 148, 54],
+                [14, 92, 34, 92], [166, 92, 186, 92], [38, 144, 52, 130], [162, 144, 148, 130]];
+  rays.forEach(r => line(c, r[0], r[1], r[2], r[3], YELLOW, 5));
+  // bulb
+  c.beginPath();
+  c.moveTo(78, 140);
+  c.bezierCurveTo(78, 118, 52, 108, 52, 80);
+  c.bezierCurveTo(52, 45, 78, 38, 100, 38);
+  c.bezierCurveTo(122, 38, 148, 45, 148, 80);
+  c.bezierCurveTo(148, 108, 122, 118, 122, 140);
+  c.closePath();
+  c.fillStyle = '#fff3c4'; c.fill(); c.stroke();
+  // filament "W"
+  c.save(); c.strokeStyle = PINK; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(80, 92); c.lineTo(90, 108); c.lineTo(100, 94); c.lineTo(110, 108); c.lineTo(120, 92); c.stroke();
+  c.restore();
+  // base
+  rr(c, 76, 140, 48, 10, 4, WHITE);
+  line(c, 80, 158, 120, 158, DARK, 5);
+  line(c, 84, 168, 116, 168, DARK, 5);
+  rr(c, 92, 174, 16, 10, 4, BLUE);
+})();
+
+// ---------- 6. Vector Pen Tool ----------
+(function () {
+  const c = setup('c6');
+  // handle lines
+  line(c, 30, 28, 62, 62, DARK, 4);
+  line(c, 135, 108, 168, 140, DARK, 4);
+  line(c, 62, 62, 130, 105, '#a99bd6', 3);
+  line(c, 62, 62, 34, 146, '#a99bd6', 3);
+  // curve
+  c.save(); c.strokeStyle = BLUE; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(34, 146);
+  c.bezierCurveTo(40, 70, 100, 40, 140, 100);
+  c.stroke(); c.restore();
+  // pen tip shape
+  poly(c, [[40, 140], [100, 118], [122, 138], [78, 172]], PINK);
+  line(c, 56, 148, 98, 128, YELLOW, 5);
+  // anchors
+  circle(c, 30, 28, 6, PINK);
+  circle(c, 170, 142, 6, PINK);
+  rr(c, 52, 52, 20, 20, 3, BLUE);
+  rr(c, 122, 98, 20, 20, 3, YELLOW);
+  rr(c, 22, 138, 20, 20, 3, YELLOW);
+})();
+
+// ---------- 7. Color Wheel ----------
+(function () {
+  const c = setup('c7');
+  const cx = 100, cy = 100, R = 78;
+  const colors = [PINK, '#f0a35e', YELLOW, '#a8d46f', '#6cc4d8', '#6aa3e0', PURPLE, '#b07fc8'];
+  const start = -Math.PI / 2;
+  colors.forEach((col, i) => {
+    const a1 = start + i * Math.PI / 4, a2 = a1 + Math.PI / 4;
+    c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, a1, a2); c.closePath();
+    c.fillStyle = col; c.fill(); c.stroke();
+  });
+  circle(c, cx, cy, 50, WHITE);
+  circle(c, cx, cy, 36, WHITE);
+  circle(c, cx, cy, 26, '#eef0fb');
+  circle(c, cx - 6, cy - 6, 6, YELLOW, false);
+  c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+})();
+
+// ---------- 8. Paintbrushes and Pencils ----------
+(function () {
+  const c = setup('c8');
+  function tool(angle, body, tip) {
+    c.save(); c.translate(100, 162); c.rotate(angle);
+    rr(c, -13, -118, 26, 20, 3, YELLOW);            // ferrule
+    rr(c, -13, -98, 26, 70, 3, body);               // body
+    line(c, -4, -92, -4, -74, WHITE, 3);            // shine
+    poly(c, [[-13, -28], [13, -28], [0, 2]], DARK); // tip
+    c.restore();
+  }
+  tool(Math.PI * 0.17, PINK);       // left (tilted out)
+  tool(-Math.PI * 0.17, BLUE);      // right
+  // center on top
+  c.save(); c.translate(100, 162);
+  rr(c, -13, -125, 26, 22, 3, YELLOW);
+  rr(c, -13, -103, 26, 75, 3, YELLOW);
+  line(c, -3, -98, -3, -82, WHITE, 3);
+  poly(c, [[-13, -28], [13, -28], [0, 6]], DARK);
+  c.restore();
+  // sparkle dashes
+  line(c, 22, 152, 42, 140, PINK, 6);
+  circle(c, 20, 162, 4, YELLOW, false);
+  line(c, 160, 146, 180, 134, BLUE, 6);
+  circle(c, 176, 160, 4, PINK, false);
+})();
+</script>
+</body>
+</html>
